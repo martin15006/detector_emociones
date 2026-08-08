@@ -1,0 +1,81 @@
+# ============================================================
+#  Detector de emociones — comparativa de 4 IAs
+#  Actividad 4 · Aplicación de Apps de IA · SENA Tolima 2026
+# ============================================================
+#
+# Este .gitignore está en la RAÍZ y cubre las cuatro apps a la vez.
+#
+# NOTA para la comparativa: app_chatgpt y app_claude traen además su propio
+# .gitignore, porque esas IAs lo generaron. app_deepseek y app_geminis NO lo
+# traen, y se dejó así a propósito: si cada IA entregó .gitignore es un dato
+# del criterio 3 de la rúbrica. Añadírselo ahora borraría esa evidencia.
+
+
+# ── Entornos virtuales ───────────────────────────────────────
+# Lo más importante del archivo. Son ~1,9 GB por app: unos 7,5 GB en total.
+# GitHub rechaza archivos de más de 100 MB, y un venv no sirve en otro PC.
+venv/
+.venv/
+env/
+ENV/
+
+
+# ── Caché de Python ──────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+
+# ── Modelos de DeepFace ──────────────────────────────────────
+# Pesan ~120 MB y se descargan solos en la primera ejecución.
+# Viven en el HOME del usuario, pero se listan por si alguien los copia aquí.
+.deepface/
+*.h5
+*.pb
+*.onnx
+*.tflite
+
+
+# ── Salidas generadas por las apps ───────────────────────────
+# No son código: se regeneran cada vez que se usa una app. Además, ahora mismo
+# contienen fotos personales (retratos de WhatsApp con una emoción etiquetada
+# encima), y este repositorio va a ser PÚBLICO.
+#
+# Si más adelante quieres publicar capturas para el informe, usa las fotos de
+# Unsplash y añádelas a mano con:  git add -f ruta/al/archivo.png
+app_*/capturas/
+app_*/registro/
+informe/capturas_app_claude/
+informe/registro_pruebas.csv
+herramientas/resultados/
+
+
+# ── Documento del informe mientras se trabaja ────────────────
+# Los temporales de Word (~$archivo.docx) nunca deben subirse.
+~$*.docx
+~$*.xlsx
+
+
+# ── Sistema operativo ────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+
+# ── Editores ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+
+
+# ── NO ignorado a propósito ──────────────────────────────────
+# fotos/*.jpg  ->  el set de prueba SÍ se sube: sin las mismas ocho fotos,
+#                  nadie puede reproducir la comparación. Las de Unsplash
+#                  permiten redistribución (Unsplash License). Anota la fuente
+#                  de cada una en fotos/LEEME.md antes de publicar.

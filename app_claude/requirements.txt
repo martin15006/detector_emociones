@@ -1,0 +1,33 @@
+# ÁNIMA — dependencias
+#
+# Verificado el 2026-08-07 sobre Windows 11 + Python 3.12.10.
+# Los rangos NO son decorativos: cada uno evita un fallo real y comprobado.
+#
+#  · tf-keras          DeepFace usa la API de Keras 2. Con TensorFlow 2.16 o
+#                      superior, Keras pasó a la versión 3 y la app no arranca
+#                      sin este paquete de compatibilidad. Es el error nº 1 de
+#                      DeepFace hoy y casi ningún requirements.txt lo incluye.
+#
+#  · opencv-python <5  A partir de opencv-python 5.0.0 los clasificadores
+#                      haarcascade (.xml) ya NO se distribuyen dentro del
+#                      paquete. El detector 'opencv' de DeepFace los busca ahí
+#                      y falla con "Confirm that opencv is installed". Sin este
+#                      tope de versión, un `pip install deepface` limpio hoy
+#                      instala la 5.x y la app no detecta ni un rostro.
+#
+#  · tensorflow >=2.16 Es la primera serie con ruedas para Python 3.12. Fijar
+#                      una versión anterior rompe la instalación en este equipo.
+#
+# Si algo falla, usa requirements-verificado.txt: son las versiones exactas con
+# las que esta app se probó de principio a fin.
+
+deepface>=0.0.100
+tf-keras>=2.16
+tensorflow>=2.16,<3
+opencv-python>=4.10,<5
+Pillow>=10.0
+numpy>=1.26
+
+# Tkinter no se instala con pip: viene incluido en el instalador oficial de
+# Python para Windows. Si `import tkinter` falla, reinstala Python marcando la
+# casilla "tcl/tk and IDLE".

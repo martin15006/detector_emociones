@@ -1,0 +1,26 @@
+# ÁNIMA — versiones EXACTAS con las que la app se probó de principio a fin.
+#
+# Entorno de referencia:
+#   Windows 11 Pro 26200 · Python 3.12.10 · AMD Ryzen 5 5600GT · sin GPU dedicada
+#   Fecha de verificación: 2026-08-07
+#
+# Úsalo solo si `requirements.txt` te da problemas de resolución de versiones:
+#
+#     pip install -r requirements-verificado.txt
+#
+# Reproduce el entorno bit a bit, a costa de no recibir actualizaciones.
+
+deepface==0.0.100
+tensorflow==2.21.0
+tf_keras==2.21.0
+keras==3.15.1
+opencv-python==4.14.0.94
+numpy==2.5.1
+pillow==12.3.0
+pandas==3.0.5
+h5py==3.14.0
+gdown==6.1.0
+mtcnn==1.0.0
+retina-face==0.0.18
+requests==2.34.2
+tqdm==4.70.0

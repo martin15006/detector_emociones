@@ -1,0 +1,7 @@
+tensorflow==2.17.0
+deepface==0.0.80
+opencv-python==4.10.0.84
+Pillow==10.4.0
+numpy==1.26.4
+setuptools==70.0.0
+wheel==0.43.0

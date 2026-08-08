@@ -1,0 +1,28 @@
+# Entornos virtuales — nunca se suben: pesan GB y son específicos de cada PC.
+venv/
+.venv/
+env/
+
+# Caché de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pesos de DeepFace (~500 MB). Se descargan solos en la primera ejecución.
+# GitHub además rechaza archivos de más de 100 MB.
+.deepface/
+*.h5
+*.onnx
+
+# Salidas generadas por la app
+capturas/*.png
+registro/
+informe/registro_pruebas.csv
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
